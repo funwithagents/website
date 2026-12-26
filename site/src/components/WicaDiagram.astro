@@ -1,0 +1,55 @@
+---
+// WICA's loop, moving. One drawing for wide screens, one for phones.
+// `small` is a third one, tighter and without words, for a picture beside a text.
+interface Props { small?: boolean }
+const { small = false } = Astro.props;
+const icons: Record<string, string> = {
+  mic: '<rect x="-7" y="-19" width="14" height="24" rx="7"/><path d="M-13-3a13 13 0 0 0 26 0M0 10v9M-8 19H8" fill="none" stroke="currentColor" stroke-width="3"/>',
+  cam: '<rect x="-19" y="-11" width="38" height="26" rx="5"/><rect x="-8" y="-17" width="16" height="9" rx="3"/><circle cy="2" r="8" fill="#0c1226"/>',
+  sen: '<circle cx="-12" r="5"/><path d="M-2-9q7 9 0 18M7-15q12 15 0 30" fill="none" stroke="currentColor" stroke-width="3.5"/>',
+  say: '<path d="M-18-14h36v23H0l-9 9V9h-9z"/>',
+  mov: '<path d="M-10 17 -4-4 12-13" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-4" cy="-4" r="7"/><path d="M-19 17h20v5h-20z"/>',
+  tool: '<path d="M-15 15 3-3" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><path d="M16-9a11 11 0 1 1-8-8l-6 7 7 7z"/>',
+};
+const [O, C, M, Y] = ['#ff8a3d', '#4cc9f0', '#7cffb2', '#ffe66d'];
+const inputs = [[O, 'mic', 'Speech'], [C, 'cam', 'Images'], [M, 'sen', 'Sensors']];
+const outputs = [[Y, 'say', 'Speech'], [Y, 'mov', 'Motion'], ['#aab4d4', 'tool', 'Tools']];
+const node = (x: number, y: number, [c, i, t]: string[]) =>
+  `<g transform="translate(${x} ${y})" color="${c}"><circle r="50" fill="${c}" opacity=".1"/><circle r="36" fill="#0c1226" stroke="${c}" stroke-width="3"/><g fill="${c}">${icons[i]}</g><text y="60">${t}</text></g>`;
+const dot = (path: string, c: string, s: number, begin: number) =>
+  `<circle class="dot" r="7" fill="${c}" opacity="0"><animateMotion path="${path}" dur="${s}s" begin="${begin}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" dur="${s}s" begin="${begin}s" repeatCount="indefinite"/></circle>`;
+const wires = (list: string[]) =>
+  `<g fill="none" stroke="#3a4b7a" stroke-width="2" stroke-dasharray="3 8" stroke-linecap="round">${list.map((d) => `<path d="${d}"/>`).join('')}</g>`;
+const slab = (y: number, c: string, d: string) =>
+  `<path d="M395 ${y}h130l16-14h-130z" fill="${c}" opacity=".75"/><path d="M395 ${y}h130v36h-130z" fill="${c}"/><path d="M525 ${y}l16-14v36l-16 14z" fill="${d}"/>`;
+const world = `<g fill="none" stroke="${C}" stroke-width="1.6" opacity=".7"><path d="M374 116h172v246H374zM374 116l24-24h172v246l-24 24M546 116l24-24"/></g>${slab(146, '#ff9d5c', '#b85d22')}${slab(222, '#6fd3f3', '#2b87a6')}${slab(298, '#96f5bf', '#4a9f71')}`;
+const agent = (id: string) => `<radialGradient id="${id}"><stop offset="0" stop-color="#b388ff" stop-opacity=".5"/><stop offset="1" stop-color="#b388ff" stop-opacity="0"/></radialGradient><circle cx="760" cy="235" r="170" fill="url(#${id})"/><g fill="none" stroke="#dcc8ff" stroke-width="4"><ellipse cx="760" cy="235" rx="118" ry="32" transform="rotate(-18 760 235)"/><ellipse cx="760" cy="235" rx="112" ry="38" transform="rotate(62 760 235)" opacity=".6"/></g><path d="M760 163l46 16 28 40-6 48-36 34-48 6-42-24-16-46 14-46z" fill="#b388ff"/><path d="M760 163l46 16-32 40-52-20-22-8z" fill="#e2d0ff"/><path d="M722 199l52 20-14 46-46 8-28-36 14-46z" fill="#cbaaff"/><path d="M774 219l32-40 28 40-6 48-42-2z" fill="#a877f7"/><path d="M760 265l26 0 42 2-36 34-48 6-30-34z" fill="#8a5be0"/><path d="M645 257q60 24 118 5 80-24 108-64" fill="none" stroke="#f0e6ff" stroke-width="4" stroke-linecap="round"/>`;
+const ys = [95, 235, 375];
+// The wide drawing, with its inputs centred on x = i and its commands on x = o.
+const across = (i: number, o: number, words: string) => {
+  const ins = ys.map((y) => `M${i + 36} ${y}C${i + (372 - i) * 0.58} ${y} ${i + (372 - i) * 0.7} 235 372 235`);
+  const outs = ys.map((y) => `M850 235C${850 + (o - 850) * 0.32} 235 ${850 + (o - 850) * 0.44} ${y} ${o - 36} ${y}`);
+  return `${words}${wires([...ins, ...outs, 'M556 235H660'])}${ys.map((y, n) => node(i, y, inputs[n])).join('')}${world}${agent('glw')}${ys.map((y, n) => node(o, y, outputs[n])).join('')}${ins.map((d, n) => dot(d, inputs[n][0], 3.4, n * 1.1)).join('')}${dot('M556 235H660', '#f4f6fb', 1.6, 0.4)}${dot(outs[0], Y, 2.6, 1)}${dot(outs[1], Y, 2.6, 1.3)}`;
+};
+const wide = across(130, 1100, `<text class="l" x="130" y="28">Inputs</text><text class="l" x="468" y="70">World</text><text class="l" x="760" y="70">Agent</text><text class="l" x="1100" y="28">Commands</text>`);
+const tight = across(240, 1000, '');
+const xs = [65, 190, 315];
+const tIn = xs.map((x) => `M${x} 140C${x} 190 190 170 190 218`);
+const tOut = xs.map((x) => `M190 640C190 690 ${x} 670 ${x} 716`);
+const tall = `<text class="l" x="190" y="16">Inputs</text>${wires([...tIn, ...tOut, 'M190 420V478'])}${xs.map((x, i) => node(x, 76, inputs[i])).join('')}<g transform="translate(-157 143) scale(.74)">${world}</g><text class="l" x="318" y="320">World</text><g transform="translate(-334 378) scale(.69)">${agent('glt')}</g><text class="l" x="322" y="600">Agent</text>${xs.map((x, i) => node(x, 762, outputs[i])).join('')}<text class="l" x="190" y="862">Commands</text>${tIn.map((d, i) => dot(d, inputs[i][0], 3.4, i * 1.1)).join('')}${dot('M190 420V478', '#f4f6fb', 1.6, 0.4)}${dot(tOut[0], Y, 2.6, 1)}${dot(tOut[1], Y, 2.6, 1.3)}`;
+const label = 'Speech, images and sensors update the World; the Agent reads it and sends Commands: speech, motion and tools';
+---
+<div class:list={["scene", { small }]}>
+  {small
+    ? <svg viewBox="180 -7 880 484" role="img" aria-label={label} set:html={tight} />
+    : <><svg class="wide" viewBox="60 0 1110 450" role="img" aria-label={label} set:html={wide} /><svg class="tall" viewBox="0 0 380 875" role="img" aria-label={label} set:html={tall} /></>}
+</div>
+<style is:global>
+  .scene text { font: 600 17px var(--sans); fill: #f4f6fb; text-anchor: middle; }
+  .scene .l { fill: #a9b3cc; }
+  .scene svg { display: block; width: 100%; }
+  .scene .tall { display: none; max-width: 400px; margin-inline: auto; }
+  @media (max-width: 700px) { .scene .wide { display: none; } .scene .tall { display: block; } }
+  .scene.small text { display: none; }
+  @media (prefers-reduced-motion: reduce) { .scene .dot { display: none; } }
+</style>

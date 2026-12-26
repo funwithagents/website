@@ -1,0 +1,113 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ProjectCards from '../components/ProjectCards.astro';
+import WicaDiagram from '../components/WicaDiagram.astro';
+import WritingList from '../components/WritingList.astro';
+import { featuredFirst, findProjects, getDemos, getPage, getWriting } from '../content';
+const { data: home } = await getPage('home');
+const featured = await findProjects(home.projects.featured, 'content/pages/home.md');
+const writing = featuredFirst(await getWriting()).slice(0, 3);
+const demos = await getDemos();
+const social = await getImage({ src: home.demo.image, width: 1200, format: 'jpg' });
+---
+<Base description={home.seo} image={social.src}>
+  <section class="wrap hero">
+    <h1>{home.title}</h1>
+    <div>
+      <p class="lead">{home.intro}</p>
+      <p class="actions"><a class="button" href={home.demo.url}>{home.demo.action}</a>{demos.length > 0 && <> <a href="/demos/">{home.demo.all}</a></>}</p>
+    </div>
+    <figure>
+      <a class="play" href={home.demo.url}>
+        <Image src={home.demo.image} alt={home.demo.alt} widths={[480, 960, 1536]} sizes="(max-width: 1200px) 100vw, 1160px" loading="eager" fetchpriority="high" />
+        <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" /><path d="M32 25v30l25-15z" /></svg>
+      </a>
+      <figcaption>{home.demo.caption}</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap band">
+    <h2>{home.principles.title}</h2>
+    <p class="lead">{home.principles.intro}</p>
+    <ul class="principles">
+      {home.principles.items.map((i) => (
+        <li>
+          <div class="picture">
+            {i.image ? <Image src={i.image} alt="" widths={[480, 960]} sizes="(max-width: 700px) 100vw, 480px" /> : <WicaDiagram small />}
+          </div>
+          <div>
+            <h3>{i.title}</h3>
+            <p>{i.text}</p>
+            <a href={i.link}>{i.action} <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap projects">
+    <h2>{home.projects.title}</h2>
+    <p class="lead">{home.projects.intro}</p>
+    <ProjectCards projects={featured} />
+    <a class="more" href="/projects/">{home.projects.action}</a>
+  </section>
+
+  {writing.length > 0 && (
+    <section class="wrap writing">
+      <h2>{home.writing.title}</h2>
+      <p class="lead">{home.writing.intro}</p>
+      <WritingList items={writing} heading="h3" />
+      <a class="more" href="/writing/">{home.writing.action}</a>
+    </section>
+  )}
+
+  <section class="wrap about">
+    <h2>{home.about.title}</h2>
+    <div><p>{home.about.text}</p><a class="more" href="/about/">{home.about.action}</a></div>
+  </section>
+</Base>
+<style>
+  /* The title and the video are apart, and navy is only ever behind a drawing. */
+  .hero { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: end; gap: 36px 48px; padding-top: 30px; }
+  .hero h1 { font-size: clamp(36px, 5vw, 66px); line-height: 1.04; letter-spacing: -0.03em; }
+  .hero h1::before { content: ''; display: block; width: 72px; height: 6px; background: var(--red); margin-bottom: 24px; }
+  .hero .lead { font-size: 19px; margin-bottom: 20px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; padding-bottom: 8px; }
+  .actions a:not(.button) { color: var(--text); font-weight: 600; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+  .button { display: inline-block; background: var(--gold); color: var(--navy); font-weight: 700; padding: 13px 22px; border-radius: 8px; text-decoration: none; }
+  .button:hover { background: var(--navy); color: #fff; }
+  figure { grid-column: 1 / -1; margin: 0; position: relative; }
+  figure :global(img) { border-radius: 12px; width: 100%; aspect-ratio: 1160 / 500; object-fit: cover; object-position: 50% 78%; }
+  figcaption { position: absolute; right: -8px; bottom: 26px; max-width: 300px; rotate: -3deg; background: var(--navy); color: var(--gold); font: 700 18px/1.35 var(--head); padding: 12px 18px; border-radius: 8px; border: 1px solid #f5c45166; box-shadow: 0 10px 30px #0a0f1e59; }
+  .play { display: block; position: relative; }
+  .play svg { position: absolute; right: 24px; top: 24px; width: 68px; fill: var(--gold); transition: transform .15s; }
+  .play path { fill: var(--navy); }
+  .play:hover svg { transform: scale(1.1); }
+  .band .lead { margin-top: 12px; max-width: 72ch; }
+  .principles { list-style: none; padding: 0; margin: 28px 0 0; border-top: 1px solid var(--line); }
+  .principles li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px 48px; align-items: center; padding-block: 32px; border-bottom: 1px solid var(--line); }
+  .picture { display: grid; align-items: center; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; background: #0b1020; }
+  .principles h3 { font-size: 28px; }
+  .principles p { color: var(--muted); margin-top: 10px; }
+  .principles a { display: inline-block; margin-top: 16px; font-weight: 600; color: var(--text); text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+  .writing .lead, .projects .lead { margin-top: 12px; }
+  .projects { margin-bottom: clamp(56px, 8vw, 96px); }
+  .projects .lead { margin-bottom: 28px; }
+  .more { display: inline-block; margin-top: 28px; font-weight: 600; color: var(--text); text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+  .writing .lead { margin-bottom: 24px; }
+  .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 16px 56px; margin-top: clamp(56px, 8vw, 96px); }
+  .about p { font-size: 19px; }
+  @media (max-width: 760px) { .about { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 14px; }
+    .hero h1::before { width: 56px; height: 5px; margin-bottom: 16px; }
+    figure { margin-top: 8px; }
+    figure :global(img) { aspect-ratio: 4 / 3; object-position: 40% 50%; }
+    figcaption { right: -6px; bottom: -14px; max-width: 210px; font-size: 15px; padding: 8px 12px; }
+    .play svg { width: 48px; top: 14px; right: 14px; }
+    .principles li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 20px 28px; }
+  }
+  @media (max-width: 700px) { .principles li { grid-template-columns: minmax(0, 1fr); padding-block: 26px; } }
+  @media (prefers-reduced-motion: reduce) { .play svg { transition: none; } .play:hover svg { transform: none; } }
+</style>

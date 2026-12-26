@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://funwithagents.com/sitemap-index.xml

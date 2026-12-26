@@ -1,0 +1,58 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Body from './Body.astro';
+type Props = NonNullable<CollectionEntry<'projects'>['data']['bodies']>;
+const { title, intro, agent, note, items } = Astro.props;
+---
+<!-- Radio buttons and CSS: it works from the keyboard and without JavaScript. -->
+<section>
+    <h2>{title}</h2>
+    <p class="lead">{intro}</p>
+    <fieldset>
+      <legend class="sr">{title}</legend>
+      <div class="picks">
+        {items.map((b, i) => (
+          <label><input type="radio" name="body" value={b.id} checked={i === 0} />{b.name}</label>
+        ))}
+      </div>
+      {items.map((b) => (
+        <div class="body" data-body={b.id}>
+          <div class="stage"><Body id={b.id} /><p>{agent}</p></div>
+          <div class="facts">
+            <h3>{b.name}</h3>
+            <p>{b.line}</p>
+            <ul>{b.can.map((c) => <li>{c}</li>)}</ul>
+            <pre tabindex="0"><code>{b.command}</code></pre>
+          </div>
+        </div>
+      ))}
+    </fieldset>
+    <p class="note">{note}</p>
+</section>
+<style>
+  section { background: var(--navy); color: #fff; border-left: 5px solid var(--red); border-radius: 14px; padding: clamp(20px, 4vw, 44px); }
+  section > h2 { font-size: 26px; }
+  .lead { margin-top: 14px; color: var(--on-navy); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  fieldset { border: 0; padding: 0; margin: 32px 0 0; }
+  .picks { display: flex; flex-wrap: wrap; gap: 10px; }
+  .picks label { position: relative; padding: 10px 20px; border-radius: 99px; background: var(--navy-2); cursor: pointer; font-weight: 600; }
+  .picks input { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
+  .picks label:has(:checked) { background: var(--gold); color: var(--navy); }
+  .picks label:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 3px; }
+  .body { display: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 28px 56px; align-items: center; margin-top: 28px; }
+  fieldset:has([value='computer']:checked) [data-body='computer'],
+  fieldset:has([value='reachy']:checked) [data-body='reachy'],
+  fieldset:has([value='nao']:checked) [data-body='nao'] { display: grid; }
+  .stage { background: var(--navy-2); border-radius: 14px; padding: 28px 20px 18px; text-align: center; }
+  .stage p { color: var(--gold); margin-top: 14px; rotate: -2deg; font: 700 18px var(--head); }
+  .facts { min-height: 330px; display: flex; flex-direction: column; justify-content: center; }
+  .facts h3 { margin: 0; font-family: var(--head); line-height: 1.1; font-size: 28px; }
+  .facts p { margin-top: 10px; font-size: 18px; }
+  ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 22px 0; }
+  li { border: 1px solid var(--navy-line); border-radius: 99px; padding: 5px 14px; font-size: 15px; }
+  pre { margin: 0; background: var(--navy-2); border-left: 4px solid var(--red); border-radius: 8px; padding: 16px 18px; overflow-x: auto; font: 14px/1.5 var(--mono); }
+  code { font: inherit; }
+  .note { margin-top: 28px; color: var(--on-navy); max-width: 72ch; font-size: 16px; }
+  @media (max-width: 760px) { .body { grid-template-columns: minmax(0, 1fr); } .facts { min-height: 0; } }
+</style>

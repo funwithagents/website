@@ -1,0 +1,35 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { getEntries, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Video from '../../components/Video.astro';
+import { formatDate, getWriting, readingTime } from '../../content';
+export async function getStaticPaths() {
+  return (await getWriting()).filter((w) => !w.data.external).map((item) => ({ params: { slug: item.id }, props: { item } }));
+}
+const { data } = Astro.props.item;
+const { Content } = await render(Astro.props.item);
+const projects = await getEntries(data.projects);
+const links = [...(typeof data.linkedin === 'string' ? [{ text: 'Discuss it on LinkedIn', url: data.linkedin }] : []), ...data.links];
+const social = data.cover && (await getImage({ src: data.cover, width: 1200, format: 'jpg' }));
+---
+<Base title={data.title} description={data.summary} image={social?.src} article>
+  <article class="wrap">
+    <div class="pagehead">
+      <h1>{data.title}</h1>
+      <p class="lead">{data.summary}</p>
+      <p class="meta"><time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time><span>{readingTime(Astro.props.item)}</span>{data.linkedin && <span class="tag">LinkedIn post</span>}{projects.map((p) => <a href={`/projects/${p.id}/`}>{p.data.title}</a>)}</p>
+    </div>
+    {data.cover && data.coverAlt && <Image class="cover" src={data.cover} alt={data.coverAlt} width={1160} />}
+    {data.video && <Video id={data.video} title={data.videoTitle ?? data.title} />}
+    <div class="prose"><Content /></div>
+    {links.length > 0 && <p class="links">{links.map((l) => <a href={l.url}>{l.text} <span aria-hidden="true">↗</span></a>)}</p>}
+  </article>
+</Base>
+<style>
+  h1 { max-width: 20ch; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--muted); font: 14px/1.6 var(--mono); }
+  .links { display: flex; flex-wrap: wrap; gap: 10px 28px; max-width: 68ch; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); font-weight: 600; }
+  .links a { color: var(--text); text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+  .cover { border-radius: 12px; margin-bottom: 36px; }
+</style>

@@ -1,0 +1,7 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Cards from './Cards.astro';
+interface Props { projects: CollectionEntry<'projects'>[] }
+const cards = Astro.props.projects.map(({ id, data }) => ({ url: `/projects/${id}/`, image: data.image, title: data.title, text: data.summary }));
+---
+<Cards cards={cards} action="View project" />

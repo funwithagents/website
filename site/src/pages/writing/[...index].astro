@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import WritingList from '../../components/WritingList.astro';
+import { getWriting, sectionPaths } from '../../content';
+export const getStaticPaths = () => sectionPaths('writing');
+const writing = await getWriting();
+---
+<Base title="Writing" description="Articles from funwithagents, on agents, robots and interaction.">
+  <div class="wrap">
+    <div class="pagehead"><h1>Writing</h1></div>
+    {writing.length ? <WritingList items={writing} /> : <p class="lead">Nothing published yet.</p>}
+  </div>
+</Base>

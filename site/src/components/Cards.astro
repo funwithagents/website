@@ -1,0 +1,48 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+interface Card { url: string; image: ImageMetadata; title: string; text: string; tags?: string[] }
+interface Props { cards: Card[]; action: string }
+const { cards, action } = Astro.props;
+---
+<!-- A card alone gets the full width. -->
+<ul class:list={{ alone: cards.length === 1, pair: cards.length === 2 || cards.length === 4 }}>
+  {cards.map((c) => (
+    <li>
+      <a href={c.url}>
+        <Image src={c.image} alt="" widths={[480, 800, 1200]} sizes={cards.length === 1 ? '(max-width: 760px) 100vw, 640px' : '(max-width: 760px) 100vw, 560px'} />
+        <div>
+          <h3>{c.title}</h3>
+          <p>{c.text}</p>
+          {c.tags && <p class="tags">{c.tags.map((t) => <span>{t}</span>)}</p>}
+          <span class="go">{action} <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+    </li>
+  ))}
+</ul>
+<style>
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .alone { grid-template-columns: minmax(0, 1fr); }
+  a { display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: 12px; background: var(--card); box-shadow: 0 2px 0 var(--line); color: inherit; text-decoration: none; transition: box-shadow .15s, transform .15s; }
+  a:hover { color: inherit; box-shadow: 0 14px 34px #0a0f1e2e; transform: translateY(-4px); }
+  a:focus-visible { border-radius: 12px; }
+  img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  div { display: flex; flex-direction: column; flex: 1; padding: 22px 24px 24px; }
+  h3 { font-size: 23px; }
+  p { color: var(--muted); font-size: 16px; line-height: 1.5; margin: 8px 0 18px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; font: 14px/1.4 var(--mono); }
+  .tags span { background: var(--inner); color: var(--text); border-radius: 5px; padding: 3px 9px; }
+  .go { align-self: flex-start; margin-top: auto; font-weight: 600; text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  a:hover .go { color: var(--accent); }
+  @media (min-width: 761px) {
+    .alone a { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; }
+    .alone div { padding: 28px 36px; }
+    .alone h3 { font-size: 32px; }
+    .alone p:not(.tags) { font-size: 18px; }
+  }
+  @media (max-width: 960px) { ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 760px) { ul, .pair { grid-template-columns: minmax(0, 1fr); } }
+  @media (prefers-reduced-motion: reduce) { a { transition: none; } a:hover { transform: none; } }
+</style>

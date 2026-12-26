@@ -1,0 +1,81 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import DemoCards from '../../components/DemoCards.astro';
+import Video from '../../components/Video.astro';
+import { findProjects, formatDate, getDemos } from '../../content';
+export async function getStaticPaths() {
+  const demos = await getDemos();
+  return demos.map((demo) => ({ params: { slug: demo.id }, props: { demo, others: demos.filter((d) => d !== demo) } }));
+}
+const { demo, others } = Astro.props;
+const { data, run } = demo;
+const projects = await findProjects(data.projects, `content/demos/${demo.id}/index.md`);
+const social = await getImage({ src: data.image, width: 1200, format: 'jpg' });
+const { Content } = await render(demo);
+const how = run && { ...run.data, Content: (await render(run)).Content };
+const github = 'https://github.com/funwithagents';
+---
+<Base title={data.title} description={data.summary} image={social.src}>
+  <div class="wrap">
+    <div class="pagehead">
+      <nav class="crumbs" aria-label="You are here">
+        <a href="/demos/">Demos</a><span aria-hidden="true">/</span><span aria-current="page">{data.title}</span>
+      </nav>
+      <h1>{data.title}</h1><p class="lead">{data.summary}</p>
+    </div>
+    <div class="cols">
+      <div class="media">
+        {data.video
+          ? <Video id={data.video} title={data.videoTitle ?? data.title} />
+          : <figure>
+              <Image src={data.image} alt={data.imageAlt} widths={[480, 800, 1600]} sizes="(max-width: 1080px) 100vw, 820px" loading="eager" />
+              {data.imageCredit && <figcaption>{data.imageCredit}</figcaption>}
+            </figure>}
+      </div>
+      <div class="prose"><Content /></div>
+      <aside>
+        <h2>Made with</h2>
+        <ul>
+          {projects.map((p) => <li><a href={`/projects/${p.id}/`}>{p.data.title}</a><p>{p.data.summary}</p></li>)}
+        </ul>
+      </aside>
+    </div>
+    {how && (
+      <section class="run" id="run">
+        <h2>Run it yourself</h2>
+        {how.tested
+          ? <p class="tested">Tested on {formatDate(how.tested.date)} with <a href={`${github}/${how.tested.repo}/tree/${how.tested.tag}`}>this version</a>. The <a href={`${github}/${how.tested.repo}`}>latest one</a> may work differently.</p>
+          : import.meta.env.DEV && <p class="tested"><strong>Not tested yet.</strong> Only you see this: run it, tag it, then fill in "tested" in run.md.</p>}
+        <div>
+          <div><h3>You need</h3><ul>{how.needs.map((n) => <li>{n}</li>)}</ul></div>
+          <div class="prose"><how.Content /></div>
+        </div>
+      </section>
+    )}
+    <section>
+      <h2>More demos</h2>
+      <DemoCards demos={others} />
+    </section>
+  </div>
+</Base>
+<style>
+  figure { margin: 0 0 32px; }
+  figure :global(img) { width: 100%; border-radius: 12px; }
+  figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
+  section { margin-top: 64px; }
+  section h2 { margin-bottom: 24px; border-left: 5px solid var(--red); padding-left: 14px; }
+  .cols { display: grid; grid-template: 'media side' auto 'text side' 1fr / minmax(0, 1fr) 280px; column-gap: 48px; align-items: start; }
+  .media { grid-area: media; }
+  .cols > .prose { grid-area: text; }
+  aside { grid-area: side; }
+  @media (max-width: 1080px) { .cols { grid-template: 'media' 'text' 'side' / minmax(0, 1fr); } aside { margin-top: 36px; } }
+  .run { background: var(--card); border-left: 5px solid var(--red); border-radius: 12px; padding: clamp(20px, 3vw, 40px); }
+  .run h2 { border: 0; padding: 0; margin-bottom: 8px; }
+  .tested { color: var(--muted); font-size: 16px; }
+  .run > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 24px 48px; margin-top: 24px; }
+  .run ul { margin: 10px 0 0; padding-left: 1.1em; font-size: 16px; }
+  .run li + li { margin-top: 8px; }
+  @media (max-width: 860px) { .run > div { grid-template-columns: minmax(0, 1fr); } }
+</style>

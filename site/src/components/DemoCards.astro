@@ -1,0 +1,7 @@
+---
+import { demoTags, type Demo } from '../content';
+import Cards from './Cards.astro';
+interface Props { demos: Demo[] }
+const cards = Astro.props.demos.map((d) => ({ url: `/demos/${d.id}/`, image: d.data.image, title: d.data.title, text: d.data.summary, tags: demoTags(d) }));
+---
+<Cards cards={cards} action="See the demo" />

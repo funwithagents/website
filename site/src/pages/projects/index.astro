@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCards from '../../components/ProjectCards.astro';
+import ProjectNav from '../../components/ProjectNav.astro';
+import { getProjectGroups } from '../../content';
+const { page, groups } = await getProjectGroups();
+---
+<Base title={page.title} description={page.seo}>
+  <div class="wrap shelf">
+    <ProjectNav />
+    <div>
+    <div class="pagehead"><h1>{page.title}</h1><p class="lead">{page.intro}</p></div>
+    {groups.map((g) => (
+      <section id={g.id}>
+        <h2>{g.title}</h2>
+        <p>{g.text}</p>
+        <ProjectCards projects={g.projects} />
+      </section>
+    ))}
+    </div>
+  </div>
+</Base>
+<style>
+  section { scroll-margin-top: 24px; }
+  section + section { margin-top: 64px; }
+  section > h2 { border-left: 5px solid var(--red); padding-left: 14px; }
+  section > p { color: var(--muted); margin: 8px 0 20px; max-width: 68ch; }
+</style>

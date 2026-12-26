@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"><rect width="1600" height="900" fill="#0b1020"/><g transform="translate(50 235) scale(1.5)"><g>
+      <rect x="62" y="62" width="196" height="140" rx="12" fill="#c9ced8" />
+      <rect x="72" y="72" width="176" height="118" rx="5" fill="#1a1e24" />
+      <circle cx="160" cy="67" r="2" fill="#343a46" />
+      <path d="M40 206h240l14 36a10 10 0 0 1-9 12H35a10 10 0 0 1-9-12z" fill="#e8eaee" />
+      <path d="M26 242h268v3a9 9 0 0 1-9 9H35a9 9 0 0 1-9-9z" fill="#a3aab8" />
+      <path d="M58 214h204l6 16H52z" fill="#a3aab8" />
+      <g><circle fill="#89cff0" cx="132" cy="122" r="9" /><circle fill="#89cff0" cx="188" cy="122" r="9" /><path fill="none" stroke="#89cff0" stroke-width="7" stroke-linecap="round" d="M136 150q24 18 48 0" /></g>
+    </g></g><g transform="translate(560 235) scale(1.5)"><g>
+      <path d="M122 78 96 14M198 78l20-66" stroke="#6a7283" stroke-width="3" stroke-linecap="round" />
+      <path d="M104 164q56-26 112 0l12 72q2 20-20 20h-96q-22 0-20-20z" fill="#e8eaee" />
+      <path d="M190 156q18 3 26 8l12 72q2 20-20 20h-26q22-42 8-100z" fill="#c9ced8" />
+      <rect x="138" y="134" width="44" height="26" fill="#6a7283" />
+      <rect x="84" y="70" width="152" height="78" rx="28" fill="#f6f7f9" />
+      <path d="M208 70q28 0 28 28v22q0 28-28 28h-26q30-34 26-78z" fill="#d5d9e1" />
+      <path d="M130 110h60" stroke="#1a1e24" stroke-width="5" />
+      <circle cx="126" cy="110" r="23" fill="#1a1e24" /><circle cx="194" cy="110" r="19" fill="#1a1e24" />
+      <g><circle fill="#89cff0" cx="126" cy="110" r="9" /><circle fill="#89cff0" cx="194" cy="110" r="8" /></g>
+    </g></g><g transform="translate(1070 235) scale(1.5)"><g>
+      <path d="M104 132q-30 14-32 62M216 132q30 14 32 62" stroke="#c9ced8" stroke-width="20" stroke-linecap="round" fill="none" />
+      <circle cx="71" cy="204" r="12" fill="#6a7283" /><circle cx="249" cy="204" r="12" fill="#6a7283" />
+      <path d="M126 196h28v52h-36zM166 196h28l8 52h-36z" fill="#c9ced8" />
+      <rect x="106" y="238" width="50" height="20" rx="9" fill="#e8eaee" /><rect x="164" y="238" width="50" height="20" rx="9" fill="#e8eaee" />
+      <path d="M108 122h104l-12 82h-80z" fill="#f6f7f9" />
+      <path d="M184 122h28l-12 82h-28z" fill="#d5d9e1" />
+      <path d="M126 122h68l-20 30h-28z" fill="#ff4d4d" />
+      <rect x="146" y="100" width="28" height="24" fill="#6a7283" />
+      <circle cx="98" cy="68" r="16" fill="#a3aab8" /><circle cx="222" cy="68" r="16" fill="#a3aab8" />
+      <path d="M102 66q0-48 58-48t58 48q0 44-58 44t-58-44z" fill="#f6f7f9" />
+      <path d="M182 21q36 8 36 45 0 36-40 43 26-40 4-88z" fill="#d5d9e1" />
+      <path d="M144 18q16-6 32 0l-4 12h-24z" fill="#ff4d4d" />
+      <circle cx="136" cy="66" r="13" fill="#1a1e24" /><circle cx="184" cy="66" r="13" fill="#1a1e24" />
+      <circle cx="160" cy="90" r="4" fill="#1a1e24" />
+      <g><circle fill="#89cff0" cx="136" cy="66" r="7" /><circle fill="#89cff0" cx="184" cy="66" r="7" /></g>
+    </g></g></svg>

@@ -1,0 +1,9 @@
+---
+interface Props { id: string; title: string }
+const { id, title } = Astro.props;
+---
+<iframe src={`https://www.youtube-nocookie.com/embed/${id}`} title={title} loading="lazy"
+  allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<style>
+  iframe { display: block; width: 100%; max-width: 820px; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: var(--card); margin-bottom: 36px; }
+</style>

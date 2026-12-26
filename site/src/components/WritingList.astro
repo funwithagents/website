@@ -1,0 +1,22 @@
+---
+import { formatDate, readingTime, writingUrl, type Writing } from '../content';
+interface Props { items: Writing[]; heading?: 'h2' | 'h3' }
+const { items, heading: H = 'h2' } = Astro.props;
+---
+<ul class="list">
+  {items.map((item) => ({ data: item.data, url: writingUrl(item), time: readingTime(item) })).map(({ data, url, time }) => (
+    <li>
+      <a href={url}>
+        <div>
+          <H>{data.title}</H>
+          <p class="when"><span><time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time>{time && <> · {time}</>}{data.external && <> on {data.external.site} <span class="out" aria-hidden="true">↗</span></>}</span>{data.linkedin && <span class="tag">LinkedIn post</span>}{data.draft && <span>(draft)</span>}</p>
+        </div>
+        <p>{data.summary}</p>
+      </a>
+    </li>
+  ))}
+</ul>
+<style>
+  .when { display: flex; flex-wrap: wrap; column-gap: 10px; }
+  .when { font: 14px/1.6 var(--mono); margin-top: 6px; }
+</style>
