@@ -12,7 +12,7 @@ const list = groups.map((g) => ({
   <a class="all" href="/projects/" aria-current={current ? undefined : 'page'}>All projects</a>
   {list.map((g) => (
     <div>
-      <a class="group" href={`/projects/#${g.id}`}>{g.title}</a>
+      <a class="group" href={`/projects/#${g.id}`}>{g.title}<span aria-hidden="true">›</span></a>
       <ul>{g.links.map((p) => <li><a href={`/projects/${p.id}/`} aria-current={p.id === current ? 'page' : undefined}>{p.title}</a></li>)}</ul>
     </div>
   ))}
@@ -22,7 +22,7 @@ const list = groups.map((g) => ({
   <nav aria-label="Projects">
     {list.map((g) => (
       <div>
-        <a class="group" href={`/projects/#${g.id}`}>{g.title}</a>
+        <a class="group" href={`/projects/#${g.id}`}>{g.title}<span aria-hidden="true">›</span></a>
         <ul>{g.links.map((p) => <li><a href={`/projects/${p.id}/`} aria-current={p.id === current ? 'page' : undefined}>{p.title}</a></li>)}</ul>
       </div>
     ))}
@@ -35,6 +35,10 @@ const list = groups.map((g) => ({
   a { color: var(--muted); text-decoration: none; }
   a:hover { color: var(--text); }
   .group, .all { font-weight: 600; color: var(--text); }
+  .group { display: flex; justify-content: space-between; align-items: center; }
+  .group span { color: var(--link); font-size: 22px; line-height: 1; transition: translate .15s; }
+  .group:hover, .all:hover { color: var(--link); text-decoration: underline; }
+  .group:hover span { translate: 3px; }
   .all[aria-current] { color: var(--accent); }
   ul { list-style: none; margin: 6px 0 0; padding: 0; border-left: 2px solid #b3c5e0; }
   li a { display: block; padding: 5px 0 5px 14px; margin-left: -2px; border-left: 2px solid transparent; }

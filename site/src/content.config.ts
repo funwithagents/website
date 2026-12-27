@@ -124,7 +124,9 @@ const home = defineCollection({
       // Shown when a page without its own photo is shared, 1200 by 630.
       share: image(),
       demo: z.strictObject({
-        image: image(), alt: z.string(), caption: z.string(), action: z.string(), url: z.url(), all: z.string(),
+        image: image(), alt: z.string(), caption: z.string(), action: z.string(), all: z.string(),
+        // The id at the end of the YouTube link.
+        video: z.string(),
       }),
       principles: z.strictObject({
         title: z.string(),

@@ -62,6 +62,12 @@ const here = Astro.url.pathname;
         </nav>
       </div>
     </footer>
+    <script>
+      // Other sites open in a new tab. A video that plays in the page is not one.
+      for (const a of document.querySelectorAll<HTMLAnchorElement>('a[href^="http"]:not([data-play])')) {
+        if (a.origin !== location.origin) { a.target = '_blank'; a.rel = 'noopener'; }
+      }
+    </script>
     {/* Counts visits, without cookies. Only in the published site; GoatCounter itself ignores localhost. */}
     {import.meta.env.PROD && <script is:inline async data-goatcounter="https://funwithagents.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>}
   </body>

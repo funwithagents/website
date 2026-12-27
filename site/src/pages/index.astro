@@ -9,6 +9,8 @@ const { data: home } = await getPage('home');
 const featured = await findProjects(home.projects.featured, 'content/pages/home.md');
 const writing = featuredFirst(await getWriting()).slice(0, 3);
 const demos = await getDemos();
+// Without JavaScript, the video opens on YouTube.
+const video = `https://www.youtube.com/watch?v=${home.demo.video}`;
 const social = await getImage({ src: home.demo.image, width: 1200, format: 'jpg' });
 ---
 <Base description={home.seo} image={social.src}>
@@ -16,10 +18,10 @@ const social = await getImage({ src: home.demo.image, width: 1200, format: 'jpg'
     <h1>{home.title}</h1>
     <div>
       <p class="lead">{home.intro}</p>
-      <p class="actions"><a class="button" href={home.demo.url}>{home.demo.action}</a>{demos.length > 0 && <> <a href="/demos/">{home.demo.all}</a></>}</p>
+      <p class="actions"><a class="button" href={video} data-play>{home.demo.action}</a>{demos.length > 0 && <> <a href="/demos/">{home.demo.all}</a></>}</p>
     </div>
-    <figure>
-      <a class="play" href={home.demo.url}>
+    <figure data-video={home.demo.video} data-title={home.demo.caption}>
+      <a class="play" href={video} data-play>
         <Image src={home.demo.image} alt={home.demo.alt} widths={[480, 960, 1536]} sizes="(max-width: 1200px) 100vw, 1160px" loading="eager" fetchpriority="high" />
         <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" /><path d="M32 25v30l25-15z" /></svg>
       </a>
@@ -67,6 +69,28 @@ const social = await getImage({ src: home.demo.image, width: 1200, format: 'jpg'
     <div><p>{home.about.text}</p><a class="more" href="/about/">{home.about.action}</a></div>
   </section>
 </Base>
+<script>
+  // The video plays in place of its picture. Nothing is loaded from YouTube before that.
+  const figure = document.querySelector<HTMLElement>('figure[data-video]')!;
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-play]')) {
+    link.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      if (!figure.querySelector('iframe')) {
+        const player = document.createElement('iframe');
+        player.src = `https://www.youtube-nocookie.com/embed/${figure.dataset.video}?autoplay=1&playsinline=1&rel=0`;
+        player.title = figure.dataset.title!;
+        player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        player.referrerPolicy = 'strict-origin-when-cross-origin';
+        figure.replaceChildren(player);
+      }
+      const player = figure.querySelector('iframe')!;
+      player.focus({ preventScroll: true });
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      player.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+    });
+  }
+</script>
 <style>
   /* The title and the video are apart, and navy is only ever behind a drawing. */
   .hero { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: end; gap: 36px 48px; padding-top: 30px; }
@@ -74,11 +98,13 @@ const social = await getImage({ src: home.demo.image, width: 1200, format: 'jpg'
   .hero h1::before { content: ''; display: block; width: 72px; height: 6px; background: var(--red); margin-bottom: 24px; }
   .hero .lead { font-size: 19px; margin-bottom: 20px; }
   .actions { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; padding-bottom: 8px; }
-  .actions a:not(.button) { color: var(--text); font-weight: 600; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+  .actions a:not(.button) { font-weight: 600; }
   .button { display: inline-block; background: var(--gold); color: var(--navy); font-weight: 700; padding: 13px 22px; border-radius: 8px; text-decoration: none; }
   .button:hover { background: var(--navy); color: #fff; }
   figure { grid-column: 1 / -1; margin: 0; position: relative; }
   figure :global(img) { border-radius: 12px; width: 100%; aspect-ratio: 1160 / 500; object-fit: cover; object-position: 50% 78%; }
+  /* As wide as the page, but never taller than the screen. */
+  figure :global(iframe) { display: block; width: min(100%, (100vh - 48px) * 16 / 9); aspect-ratio: 16 / 9; margin-inline: auto; border: 0; border-radius: 12px; background: var(--navy); }
   figcaption { position: absolute; right: -8px; bottom: 26px; max-width: 300px; rotate: -3deg; background: var(--navy); color: var(--gold); font: 700 18px/1.35 var(--head); padding: 12px 18px; border-radius: 8px; border: 1px solid #f5c45166; box-shadow: 0 10px 30px #0a0f1e59; }
   .play { display: block; position: relative; }
   .play svg { position: absolute; right: 24px; top: 24px; width: 68px; fill: var(--gold); transition: transform .15s; }
@@ -90,11 +116,11 @@ const social = await getImage({ src: home.demo.image, width: 1200, format: 'jpg'
   .picture { display: grid; align-items: center; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; background: #0b1020; }
   .principles h3 { font-size: 28px; }
   .principles p { color: var(--muted); margin-top: 10px; }
-  .principles a { display: inline-block; margin-top: 16px; font-weight: 600; color: var(--text); text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+  .principles a { display: inline-block; margin-top: 16px; font-weight: 600; }
   .writing .lead, .projects .lead { margin-top: 12px; }
   .projects { margin-bottom: clamp(56px, 8vw, 96px); }
   .projects .lead { margin-bottom: 28px; }
-  .more { display: inline-block; margin-top: 28px; font-weight: 600; color: var(--text); text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+  .more { display: inline-block; margin-top: 28px; font-weight: 600; }
   .writing .lead { margin-bottom: 24px; }
   .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 16px 56px; margin-top: clamp(56px, 8vw, 96px); }
   .about p { font-size: 19px; }

@@ -2,7 +2,7 @@
 :root {
   color-scheme: light;
   --bg: #eaf1fb; --sky: #b9cdea; --card: #fff; --inner: #dbe6f5; --line: #c3d2e8;
-  --text: #10182c; --muted: #46536d; --accent: #b3262c;
+  --text: #10182c; --muted: #46536d; --accent: #b3262c; --link: #1a49ad;
   --navy: #0a0f1e; --navy-2: #1a2542; --navy-line: #33415f; --on-navy: #b8c4da;
   --red: #e5484d; --gold: #f5c451;
   --head: 'Space Grotesk Variable', system-ui, sans-serif;
@@ -16,8 +16,11 @@ h1 { font-size: clamp(36px, 5.4vw, 60px); }
 h2 { font-size: clamp(26px, 3.2vw, 36px); }
 h3 { font-size: 21px; }
 p { margin: 0; }
-a { color: var(--accent); text-underline-offset: 3px; }
-a:hover { color: var(--text); }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--text); text-decoration-thickness: 2px; }
+/* Another site, in a new tab: the layout sets the target. */
+a[target='_blank']::after { content: '\00a0↗'; content: '\00a0↗' / ' (opens in a new tab)'; font-size: .85em; }
+.list a::after { content: none !important; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 img { display: block; max-width: 100%; height: auto; }
 .wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
@@ -29,7 +32,6 @@ img { display: block; max-width: 100%; height: auto; }
 
 /* The top and the side column of a project or demo page. */
 .crumbs { display: flex; flex-wrap: wrap; gap: 4px 10px; font: 14px/1.6 var(--mono); color: var(--muted); }
-.crumbs a { color: var(--text); text-decoration-color: var(--red); text-decoration-thickness: 2px; }
 aside h2 { font-size: 21px; }
 aside ul { list-style: none; padding: 0; margin: 14px 0 0; border-top: 1px solid var(--line); }
 aside li { padding-block: 14px; border-bottom: 1px solid var(--line); }
@@ -57,7 +59,6 @@ aside p { color: var(--muted); font-size: 15px; margin-top: 4px; }
 .prose ul, .prose ol { padding-left: 1.2em; }
 .prose li + li { margin-top: 0.45em; }
 .prose code { font: 0.88em var(--mono); background: var(--inner); padding: 2px 6px; border-radius: 5px; overflow-wrap: anywhere; }
-.prose a { color: var(--text); text-decoration-color: var(--red); text-decoration-thickness: 2px; }
 /* The highlighter writes its own background on the element. */
 .prose pre { background: var(--navy) !important; color: #fff; border-left: 4px solid var(--red); overflow-x: auto; padding: 18px 20px; border-radius: 8px; font-size: 15px; line-height: 1.6; }
 .prose pre code { background: none; padding: 0; overflow-wrap: normal; }

@@ -23,13 +23,12 @@ const social = data.cover && (await getImage({ src: data.cover, width: 1200, for
     {data.cover && data.coverAlt && <Image class="cover" src={data.cover} alt={data.coverAlt} width={1160} />}
     {data.video && <Video id={data.video} title={data.videoTitle ?? data.title} />}
     <div class="prose"><Content /></div>
-    {links.length > 0 && <p class="links">{links.map((l) => <a href={l.url}>{l.text} <span aria-hidden="true">↗</span></a>)}</p>}
+    {links.length > 0 && <p class="links">{links.map((l) => <a href={l.url}>{l.text}</a>)}</p>}
   </article>
 </Base>
 <style>
   h1 { max-width: 20ch; }
   .meta { display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--muted); font: 14px/1.6 var(--mono); }
   .links { display: flex; flex-wrap: wrap; gap: 10px 28px; max-width: 68ch; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); font-weight: 600; }
-  .links a { color: var(--text); text-decoration-color: var(--red); text-decoration-thickness: 2px; }
   .cover { border-radius: 12px; margin-bottom: 36px; }
 </style>

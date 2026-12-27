@@ -10,7 +10,7 @@ demo:
   caption: Reachy Mini tells a story, and stops when a hand is raised.
   action: Watch the 2-minute demo
   all: See all demos
-  url: https://www.youtube.com/watch?v=nxuDLT6y4A8
+  video: nxuDLT6y4A8
 principles:
   title: Principles
   intro: "Interacting with an agent should not stop at voice. People also gesture, come closer, leave, or touch things. An agent should be able to follow any input that matters in its situation, whether it comes from a person, a sensor or a game, and respond with more than words."

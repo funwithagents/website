@@ -34,8 +34,8 @@ const { cards, action } = Astro.props;
   p { color: var(--muted); font-size: 16px; line-height: 1.5; margin: 8px 0 18px; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; font: 14px/1.4 var(--mono); }
   .tags span { background: var(--inner); color: var(--text); border-radius: 5px; padding: 3px 9px; }
-  .go { align-self: flex-start; margin-top: auto; font-weight: 600; text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 3px; }
-  a:hover .go { color: var(--accent); }
+  .go { align-self: flex-start; margin-top: auto; font-weight: 600; color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover .go { color: var(--text); }
   @media (min-width: 761px) {
     .alone a { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; }
     .alone div { padding: 28px 36px; }
