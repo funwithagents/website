@@ -6,7 +6,7 @@ group: capabilities
 order: 2
 image: ./images/voices.svg
 imageAlt: Lines of text, a sound wave, then a speaker
-related: [wica, speech-recognition, vision]
+related: [wica-interaction, speech-recognition, vision]
 repos:
   - name: tts-engine
     text: The text-to-speech engine, its provider modules and an optional MCP server.

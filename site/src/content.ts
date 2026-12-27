@@ -113,7 +113,7 @@ export async function getMap() {
   }));
   // The apps are a line of their own above the agent, without a graph.
   const parts = groups.filter((g) => g.id !== 'apps').map((g) => ({
-    id: g.id, title: g.title,
+    id: g.id, title: page.data.titles[g.id] ?? g.title,
     projects: g.projects.map((project) => {
       const own = repos.filter((r) => r.project.id === project.id && r.name !== agent.name);
       const nodes = own.map((r) => ({ name: r.name, row: r.row, minor: r.minor, elsewhere: undefined as string | undefined }));

@@ -6,7 +6,7 @@ group: embodiments
 order: 1
 image: ./images/reachy-mini.jpg
 imageAlt: A Reachy Mini on a table, looking at a person leaning towards it
-related: [wica, pictionagent, nao-pepper]
+related: [wica-interaction, pictionagent, nao-pepper]
 repos:
   - name: reachy-mini-bridge
     text: The Python API, on the robot, in the MuJoCo simulator or on an offline fake.
@@ -47,7 +47,7 @@ One setting chooses where the code runs:
 
 ## Give it to an agent
 
-Each action of the bridge can become a tool for the agent framework you use. [WICA Interaction](/projects/wica/) already does this work: it uses the bridge to give its agent a Reachy Mini body, with its emotions, its gaze and the people it sees.
+Each action of the bridge can become a tool for the agent framework you use. [WICA Interaction](/projects/wica-interaction/) already does this work: it uses the bridge to give its agent a Reachy Mini body, with its emotions, its gaze and the people it sees.
 
 ## What has been tested
 

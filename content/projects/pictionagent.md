@@ -6,7 +6,7 @@ group: apps
 order: 1
 image: ./images/pictionagent.jpg
 imageAlt: A Reachy Mini next to a laptop showing a drawing of a cat
-related: [wica, reachy-mini]
+related: [wica-interaction, wica-framework, reachy-mini]
 repos:
   - name: pictionagent
     text: The draw-and-guess game, for the computer and Reachy Mini.
@@ -28,7 +28,7 @@ When the host chooses a secret, an image model makes a picture of it. The game t
 
 ## The game is one more capability
 
-Pictionagent is a test of the idea behind [WICA Interaction](/projects/wica/). The voice, the microphone and the robot already exist as capabilities. The game is one more, with three things of its own:
+Pictionagent is a test of the idea behind [WICA Interaction](/projects/wica-interaction/). The voice, the microphone and the robot already exist as capabilities. The game is one more, with three things of its own:
 
 - **Its rules**, written as instructions for the host.
 - **The state of the round**, which the host can always read.

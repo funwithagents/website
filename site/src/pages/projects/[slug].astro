@@ -36,7 +36,7 @@ const writing = featuredFirst((await getWriting()).filter((w) => w.data.projects
       <div>
         {data.video
           ? <Video id={data.video} title={data.videoTitle ?? data.title} />
-          : <figure>
+          : !data.diagram && <figure>
               <Image src={data.image} alt={data.imageAlt} widths={[480, 800, 1600]} sizes="(max-width: 860px) 100vw, 780px" loading="eager" />
               {data.imageCredit && <figcaption>{data.imageCredit}</figcaption>}
             </figure>}

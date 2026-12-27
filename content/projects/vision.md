@@ -6,7 +6,7 @@ group: capabilities
 order: 3
 image: ./images/vision.svg
 imageAlt: A hand made of tracked points, inside a camera frame
-related: [wica, speech-recognition, voices]
+related: [wica-interaction, speech-recognition, voices]
 repos:
   - name: vision-modules
     text: The video pipeline and its perception modules.

@@ -6,4 +6,6 @@ seo: "How the funwithagents repositories fit together: agents, the WICA framewor
 agent:
   repo: wica-interaction
   title: The agent, ready to use
+titles:
+  framework: The framework
 ---

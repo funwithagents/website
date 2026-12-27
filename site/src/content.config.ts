@@ -74,7 +74,7 @@ const projects = defineCollection({
     })).min(1),
     video: z.string().optional(),
     videoTitle: z.string().optional(),
-    // The moving WICA drawing, above the text.
+    // The moving WICA drawing, above the text, in place of the image.
     diagram: z.boolean().default(false),
     bodies: bodies.optional(),
   }),
@@ -178,6 +178,8 @@ const mapPage = defineCollection({
     seo: z.string(),
     // The repository that brings the groups together: above them, and selected when the page opens.
     agent: z.strictObject({ repo: z.string(), title: z.string() }),
+    // A group's title here, when it differs from the one on the Projects page.
+    titles: z.partialRecord(group, z.string()).default({}),
   }),
 });
 

@@ -6,7 +6,7 @@ group: capabilities
 order: 1
 image: ./images/speech-recognition.svg
 imageAlt: A microphone, a sound wave, then lines of text
-related: [wica, voices, vision]
+related: [wica-interaction, voices, vision]
 repos:
   - name: asr-engine
     text: The speech recognition engine, its provider modules and an optional MCP server.

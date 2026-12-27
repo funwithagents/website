@@ -7,7 +7,7 @@ order: 2
 image: ./images/nao-pepper.jpg
 imageAlt: A NAO and a Pepper, side by side in the 3D viewer
 imageCredit: "Simulated robots. NAO and Pepper meshes © Aldebaran, CC BY-NC-ND 4.0."
-related: [wica, pictionagent, reachy-mini]
+related: [wica-interaction, pictionagent, reachy-mini]
 repos:
   - name: naoqi-bridge
     text: A Python API for NAO and Pepper, in human terms, with MCP and WebSocket servers.
@@ -64,7 +64,7 @@ async with NaoqiBridge.from_dict(robot) as bridge:
 
 The same code runs on a real robot, on the simulator, or on an offline fake for tests.
 
-An agent can use it in several ways. [WICA Interaction](/projects/wica/) uses the bridge to give its agent a NAO or Pepper body. An MCP server offers the same actions to any MCP client, such as Claude Desktop, and a WebSocket server opens them to a game engine or a web app.
+An agent can use it in several ways. [WICA Interaction](/projects/wica-interaction/) uses the bridge to give its agent a NAO or Pepper body. An MCP server offers the same actions to any MCP client, such as Claude Desktop, and a WebSocket server opens them to a game engine or a web app.
 
 ## The simulator: no robot needed
 

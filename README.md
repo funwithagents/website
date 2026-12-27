@@ -34,7 +34,7 @@ A LinkedIn post then links to it.
    title: My article
    date: 2027-01-07
    summary: One or two sentences, shown in lists and link previews.
-   projects: [wica, reachy-mini]
+   projects: [wica-interaction, reachy-mini]
    ---
 
    The text, in Markdown.
