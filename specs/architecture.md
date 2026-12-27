@@ -36,6 +36,7 @@ Publishing an article is adding a folder and pushing. It never touches the site'
 | Every project has an image and names its related projects | It shows as a card that opens its page, and a visitor can go from one project to the next |
 | Astro, fully static | Pages load with almost no JavaScript, and any static host can serve them |
 | GitHub Pages, published by Actions, on `funwithagents.com` | Free, and no infrastructure to run. The domain is set in the repository's Pages settings |
+| Visits counted with GoatCounter | Free and open source: one small script, and no cookies. The only other outside content is a video's YouTube player, in its no-cookie mode |
 | Videos on YouTube | No storage or encoding to handle |
 | Documentation stays in each repository | A copy here would go stale |
 

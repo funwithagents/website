@@ -19,4 +19,6 @@ What I enjoy most is turning advanced technology into products that people can s
 
 If you're working on similar things, I'd love to hear from you on [LinkedIn](https://www.linkedin.com/in/thibault-hervier).
 
+*This site counts its visits with [GoatCounter](https://www.goatcounter.com/), without cookies.*
+
 *The projects on this site are independent. They are not affiliated with Aldebaran, Maxtronics or Pollen Robotics.*
