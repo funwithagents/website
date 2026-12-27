@@ -1,5 +1,6 @@
 ---
 title: Reachy Mini
+seoTitle: "Reachy Mini: a Python API for emotions, speech and tracking"
 summary: One Python API for emotions, speech, face tracking, camera and microphone.
 group: embodiments
 order: 1

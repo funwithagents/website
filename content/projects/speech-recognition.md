@@ -1,5 +1,6 @@
 ---
 title: Speech recognition
+seoTitle: "Real-time speech recognition for Python"
 summary: Real-time speech recognition for Python, with hosted or local models behind one API.
 group: capabilities
 order: 1

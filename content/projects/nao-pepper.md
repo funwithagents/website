@@ -1,5 +1,6 @@
 ---
 title: NAO and Pepper
+seoTitle: "NAO and Pepper in Python, on a robot or in a simulator"
 summary: Drive a NAO or a Pepper from Python or from an agent, on the robot or on a simulated one.
 group: embodiments
 order: 2

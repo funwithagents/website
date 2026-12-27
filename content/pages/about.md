@@ -1,5 +1,6 @@
 ---
 title: About
+seoTitle: "About the project and Thibault Hervier"
 intro: funwithagents is a young open-source project, made by one person. If you try something here, an issue on GitHub saying how it went is very useful.
 seo: About funwithagents, an open-source project on multimodal interaction, and Thibault Hervier, who makes it.
 ---

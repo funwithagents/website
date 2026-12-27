@@ -1,7 +1,9 @@
 ---
 title: AI agents that hear, see, talk and move, on computers and in robots.
+seoTitle: "funwithagents: AI agents that hear, see, talk and move"
 intro: "funwithagents is an open-source project on multimodal interaction between people and AI agents."
 seo: "Open-source projects on multimodal interaction: AI agents that hear, see, talk and move, on computers and in robots."
+share: ./share.jpg
 demo:
   image: ./demo.jpg
   alt: A person raising an open hand in front of a small white Reachy Mini robot on a table

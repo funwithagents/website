@@ -1,5 +1,6 @@
 ---
 title: WICA
+seoTitle: "WICA: a framework for multimodal AI agents in Python"
 summary: A framework for multimodal agents, and the application that gives them senses and a body.
 group: framework
 order: 1

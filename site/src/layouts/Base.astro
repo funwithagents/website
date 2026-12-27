@@ -3,12 +3,15 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
 import '@fontsource-variable/space-grotesk';
 import '../styles/global.css';
-import { isHidden } from '../content';
+import { getImage } from 'astro:assets';
+import { getPage, isHidden } from '../content';
 
 interface Props { title?: string; description: string; image?: string; article?: boolean }
 const { title, description, image, article = false } = Astro.props;
 const name = 'funwithagents';
-const full = title ? `${title} | ${name}` : name;
+const { data: home } = await getPage('home');
+const full = title ? `${title} | ${name}` : home.seoTitle;
+const shared = image ?? (await getImage({ src: home.share, width: 1200, format: 'jpg' })).src;
 const url = new URL(Astro.url.pathname, Astro.site);
 const hidden = { demos: await isHidden('demos'), writing: await isHidden('writing') };
 const show = { demos: import.meta.env.DEV || !hidden.demos, writing: import.meta.env.DEV || !hidden.writing };
@@ -34,11 +37,11 @@ const here = Astro.url.pathname;
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:site_name" content={name} />
     <meta property="og:type" content={article ? 'article' : 'website'} />
-    <meta property="og:title" content={title ?? name} />
+    <meta property="og:title" content={title ?? home.seoTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
-    {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
-    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+    <meta property="og:image" content={new URL(shared, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

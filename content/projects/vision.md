@@ -1,5 +1,6 @@
 ---
 title: Vision
+seoTitle: "Hand, gesture and face tracking for robots and agents"
 summary: Hands, gestures and faces from a live video stream, for robots and agents.
 group: capabilities
 order: 3

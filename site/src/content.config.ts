@@ -51,6 +51,8 @@ const projects = defineCollection({
   loader: glob({ base: `${CONTENT}/projects`, pattern: '*.md' }),
   schema: ({ image }) => z.strictObject({
     title: z.string(),
+    // The title in search results and browser tabs, when `title` alone says too little.
+    seoTitle: z.string().optional(),
     summary: z.string(),
     group,
     order: z.number(),
@@ -105,8 +107,11 @@ const home = defineCollection({
   schema: ({ image }) =>
     z.strictObject({
       title: z.string(),
+      seoTitle: z.string(),
       intro: z.string(),
       seo: z.string(),
+      // Shown when a page without its own photo is shared, 1200 by 630.
+      share: image(),
       demo: z.strictObject({
         image: image(), alt: z.string(), caption: z.string(), action: z.string(), url: z.url(), all: z.string(),
       }),
@@ -132,7 +137,7 @@ const home = defineCollection({
 
 const about = defineCollection({
   loader: glob({ base: `${CONTENT}/pages`, pattern: 'about.md' }),
-  schema: z.strictObject({ title: z.string(), intro: z.string(), seo: z.string() }),
+  schema: z.strictObject({ title: z.string(), seoTitle: z.string(), intro: z.string(), seo: z.string() }),
 });
 
 const demosPage = defineCollection({
@@ -144,6 +149,7 @@ const projectsPage = defineCollection({
   loader: glob({ base: `${CONTENT}/pages`, pattern: 'projects.md' }),
   schema: z.strictObject({
     title: z.string(),
+    seoTitle: z.string(),
     intro: z.string(),
     seo: z.string(),
     groups: z.array(z.strictObject({ id: group, title: z.string(), text: z.string() })),

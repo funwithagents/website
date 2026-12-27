@@ -1,5 +1,6 @@
 ---
 title: Pictionagent
+seoTitle: "Pictionagent: a drawing game hosted by an AI agent"
 summary: A draw-and-guess game hosted by an AI agent, on a computer or by a robot.
 group: apps
 order: 1

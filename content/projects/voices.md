@@ -1,5 +1,6 @@
 ---
 title: Voices
+seoTitle: "Streaming text-to-speech for Python"
 summary: Streaming text-to-speech for Python that starts before the model has finished writing.
 group: capabilities
 order: 2

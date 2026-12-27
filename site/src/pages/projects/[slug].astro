@@ -22,7 +22,7 @@ const { Content } = await render(project);
 const demos = (await getDemos()).filter((d) => d.data.projects.some((p) => p.id === project.id));
 const writing = featuredFirst((await getWriting()).filter((w) => w.data.projects.some((p) => p.id === project.id)));
 ---
-<Base title={data.title} description={data.summary} image={social}>
+<Base title={data.seoTitle ?? data.title} description={data.summary} image={social}>
   <div class="wrap shelf">
     <ProjectNav current={project.id} />
     <div>

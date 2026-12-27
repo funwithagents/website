@@ -91,7 +91,7 @@ To move a demo to a newer version, do the same with a new tag. Until `tested` is
 
 ## Add a project
 
-Create `content/projects/<its-address>.md`, copying another one's header. It needs a `group`, an `image` (16:9, in `content/projects/images/`) with its `imageAlt`, and at least one repository. `related` lists the projects shown at the bottom of its page. The home page's texts, principles and featured projects are in `content/pages/home.md`.
+Create `content/projects/<its-address>.md`, copying another one's header. It needs a `group`, an `image` (16:9, in `content/projects/images/`) with its `imageAlt`, and at least one repository. `seoTitle` is its title in search results, such as "Streaming text-to-speech for Python". `related` lists the projects shown at the bottom of its page. The home page's texts, principles and featured projects are in `content/pages/home.md`.
 
 ## Run it locally
 

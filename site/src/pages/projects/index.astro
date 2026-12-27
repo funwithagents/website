@@ -5,7 +5,7 @@ import ProjectNav from '../../components/ProjectNav.astro';
 import { getProjectGroups } from '../../content';
 const { page, groups } = await getProjectGroups();
 ---
-<Base title={page.title} description={page.seo}>
+<Base title={page.seoTitle} description={page.seo}>
   <div class="wrap shelf">
     <ProjectNav />
     <div>
