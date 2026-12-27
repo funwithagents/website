@@ -150,7 +150,7 @@ const home = defineCollection({
 
 const about = defineCollection({
   loader: glob({ base: `${CONTENT}/pages`, pattern: 'about.md' }),
-  schema: z.strictObject({ title: z.string(), seoTitle: z.string(), intro: z.string(), seo: z.string() }),
+  schema: z.strictObject({ title: z.string(), seoTitle: z.string(), seo: z.string() }),
 });
 
 const demosPage = defineCollection({

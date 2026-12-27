@@ -1,11 +1,8 @@
 ---
 title: About
 seoTitle: "About the project and Thibault Hervier"
-intro: funwithagents is a young open-source project, made by one person. If you try something here, an issue on GitHub saying how it went is very useful.
 seo: About funwithagents, an open-source project on multimodal interaction, and Thibault Hervier, who makes it.
 ---
-
-## Who makes it
 
 I'm Thibault Hervier. I like building technology that interacts naturally with people.
 
@@ -17,7 +14,7 @@ funwithagents is where I bring all of this together, in the open: agents that no
 
 What I enjoy most is turning advanced technology into products that people can simply talk to, gesture at and interact with. I like to understand how that technology works, and to go deep into it when the product needs it. I also care about robots and agents being open, transparent and able to run locally.
 
-If you're working on similar things, I'd love to hear from you on [LinkedIn](https://www.linkedin.com/in/thibault-hervier).
+If you're working on similar things, I'd love to hear from you on [LinkedIn](https://www.linkedin.com/in/thibault-hervier). Ideas, questions and contributions are also welcome on [GitHub](https://github.com/funwithagents).
 
 *This site counts its visits with [GoatCounter](https://www.goatcounter.com/), without cookies.*
 
