@@ -4,8 +4,8 @@ seoTitle: "WICA Interaction: one AI agent on a computer, a Reachy Mini, a NAO or
 summary: An agent you talk to, that sees you and moves, in the body you choose.
 group: framework
 order: 2
-image: ../pages/images/embodiments.svg
-imageAlt: A laptop, a Reachy Mini and a humanoid robot
+image: ./images/wica-interaction.svg
+imageAlt: "Speech and hand signs go into one agent, speech and movement come out, and the agent is linked to three bodies: a laptop, a Reachy Mini and a humanoid robot"
 related: [wica-framework, reachy-mini, nao-pepper, pictionagent]
 repos:
   - name: wica-interaction
