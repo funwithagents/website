@@ -2,6 +2,7 @@
 title: Projects
 seoTitle: "Open-source projects for AI agents and robots"
 intro: Everything here fits around WICA, the agent framework. Most parts also work on their own, without it.
+map: See how the repositories fit together
 seo: "The open-source projects of funwithagents: the WICA agent framework, its capabilities (speech, voices, vision) and the robots it can live in."
 groups:
   - id: framework

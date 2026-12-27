@@ -60,7 +60,18 @@ const projects = defineCollection({
     imageAlt: z.string(),
     imageCredit: z.string().optional(),
     related: z.array(reference('projects')).default([]),
-    repos: z.array(z.strictObject({ name: z.string(), text: z.string() })).min(1),
+    repos: z.array(z.strictObject({
+      name: z.string(),
+      text: z.string(),
+      // Its row in its project's box on the map. A minor one is smaller, on the right.
+      row: z.number().int().min(1).default(1),
+      minor: z.boolean().default(false),
+      // The repositories here that it always needs, then those it can work with.
+      uses: z.array(z.string()).default([]),
+      options: z.array(z.string()).default([]),
+      // Listed on the project's page only when false.
+      onMap: z.boolean().default(true),
+    })).min(1),
     video: z.string().optional(),
     videoTitle: z.string().optional(),
     // The moving WICA drawing, above the text.
@@ -151,8 +162,22 @@ const projectsPage = defineCollection({
     title: z.string(),
     seoTitle: z.string(),
     intro: z.string(),
+    // The link to the map of the repositories.
+    map: z.string(),
     seo: z.string(),
     groups: z.array(z.strictObject({ id: group, title: z.string(), text: z.string() })),
+  }),
+});
+
+const mapPage = defineCollection({
+  loader: glob({ base: `${CONTENT}/pages`, pattern: 'map.md' }),
+  schema: z.strictObject({
+    title: z.string(),
+    seoTitle: z.string(),
+    intro: z.string(),
+    seo: z.string(),
+    // The repository that brings the groups together: above them, and selected when the page opens.
+    agent: z.strictObject({ repo: z.string(), title: z.string() }),
   }),
 });
 
@@ -163,4 +188,4 @@ const sections = defineCollection({
   schema: z.strictObject({ demos: shown, writing: shown }),
 });
 
-export const collections = { sections, writing, projects, demos, runs, home, about, demosPage, projectsPage };
+export const collections = { sections, writing, projects, demos, runs, home, about, demosPage, projectsPage, mapPage };

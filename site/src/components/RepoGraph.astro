@@ -1,0 +1,68 @@
+---
+import type { getMap } from '../content';
+import Repo from './Repo.astro';
+import RepoAbout from './RepoAbout.astro';
+type Props = Awaited<ReturnType<typeof getMap>>['parts'][number]['projects'][number];
+const { project, repos, nodes, arrows } = Astro.props;
+// Heights in pixels: a row is a block and the space below it. Widths in shares of the box.
+const BLOCK = 60, SMALL = 44, SPACE = 24;
+const MAIN = 61, SIDE = 69, BUS = 65;
+const top = (row: number) => (row - 1) * (BLOCK + SPACE);
+const middle = (row: number) => top(row) + BLOCK / 2;
+const rows = Math.max(...nodes.map((n) => n.row));
+const side = nodes.some((n) => n.minor);
+const main = side ? MAIN : 100;
+---
+<!-- A project's box on the map, with its repositories and the arrows between them. -->
+<div class="project">
+  <h3><a href={`/projects/${project.id}/`}>{project.data.title}</a></h3>
+  <div class="graph" style={`height:${top(rows) + BLOCK}px`}>
+    <svg aria-hidden="true">
+      {/* Twice: the chosen ones are drawn again, above the lines they share with others. */}
+      {[false, true].flatMap((lit) => arrows.map(({ from, to, needed, start, end }) => {
+        const x = `${start.minor ? (SIDE + 100) / 2 : main / 2}%`;
+        const y = top(end.row) + (end.minor ? (BLOCK - SMALL) / 2 : 0);
+        const [a, b] = [middle(start.row), middle(end.row)];
+        return (
+          <g data-from={from} data-to={to} class:list={['arrow', { optional: !needed, lit }]}>
+            {start.minor === end.minor
+              ? <Fragment>
+                  <line x1={x} x2={x} y1={a} y2={y - 6} />
+                  <svg x={x} y={y - 8} overflow="visible"><path d="M-5 0H5L0 8Z" /></svg>
+                </Fragment>
+              : <Fragment>
+                  <line x1={`${MAIN}%`} x2={`${BUS}%`} y1={a} y2={a} />
+                  <line x1={`${BUS}%`} x2={`${BUS}%`} y1={a} y2={b} />
+                  <line x1={`${BUS}%`} x2={`${SIDE}%`} y1={b} y2={b} />
+                  <svg x={`${SIDE}%`} y={b} overflow="visible"><path d="M-8 -5V5L0 0Z" /></svg>
+                </Fragment>}
+          </g>
+        );
+      }))}
+    </svg>
+    {nodes.map((n) => (
+      <div class:list={['cell', { minor: n.minor }]} style={n.minor
+        ? `top:${middle(n.row) - SMALL / 2}px;height:${SMALL}px;left:${SIDE}%;right:0`
+        : `top:${top(n.row)}px;height:${BLOCK}px;left:0;width:${main}%`}>
+        <Repo name={n.name} elsewhere={n.elsewhere} />
+      </div>
+    ))}
+  </div>
+  {repos.map((r) => <RepoAbout repo={r} />)}
+</div>
+<style>
+  /* Its arrows don't take the color of the line that enters the part. */
+  .project { --arrow: #7387a8; --wide: 1.5px; background: var(--inner); border-radius: 10px; padding: 10px 11px 12px; }
+  h3 { font: 600 14px/1.4 var(--sans); letter-spacing: 0; margin-bottom: 8px; }
+  h3 a { color: var(--muted); text-decoration-color: var(--line); }
+  h3 a:hover { color: var(--accent); }
+  .graph { position: relative; }
+  .graph > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .cell { position: absolute; }
+  .minor > :global(.repo) { font-size: 12px; font-weight: 400; padding-inline: 2px; }
+  .minor :global(small) { font-size: 11px; }
+  line { stroke: var(--arrow); stroke-width: var(--wide); }
+  .optional line { stroke-dasharray: 4 4; }
+  path { fill: var(--arrow); }
+  .lit { visibility: hidden; }
+</style>

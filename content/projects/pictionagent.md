@@ -9,7 +9,9 @@ imageAlt: A Reachy Mini next to a laptop showing a drawing of a cat
 related: [wica, reachy-mini]
 repos:
   - name: pictionagent
-    text: The game, for the computer and Reachy Mini.
+    text: The draw-and-guess game, for the computer and Reachy Mini.
+    uses: [wica-interaction, wica-framework, asr-engine]
+    options: [tts-engine, reachy-mini-bridge, naoqi-bridge]
 ---
 
 You pick a category. The host secretly chooses something in it, draws it line by line, and judges your guesses. It cheers the good ones and teases gently at the near misses.

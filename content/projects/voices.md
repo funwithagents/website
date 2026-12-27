@@ -9,7 +9,7 @@ imageAlt: Lines of text, a sound wave, then a speaker
 related: [wica, speech-recognition, vision]
 repos:
   - name: tts-engine
-    text: The engine, its provider modules and an optional MCP server.
+    text: The text-to-speech engine, its provider modules and an optional MCP server.
 ---
 
 This is how a WICA agent talks. It doesn't depend on WICA, so you can use it in your own project.

@@ -67,6 +67,86 @@ export async function getProjectGroups() {
   return { page: page.data, groups };
 }
 
+/** The map: its repositories with their links, and the arrows to draw inside each project. */
+export async function getMap() {
+  const page = await getEntry('mapPage', 'map');
+  if (!page) throw new Error('content/pages/map.md is missing');
+  const { groups } = await getProjectGroups();
+  const listed = groups.flatMap((g) => g.projects).flatMap((project) => project.data.repos.map((r) => ({ ...r, project })));
+  const byName = new Map(listed.map((r) => [r.name, r]));
+  if (byName.size !== listed.length) throw new Error('content/projects: a repository is listed twice');
+  const get = (name: string, from: string) => {
+    const found = byName.get(name);
+    if (!found) throw new Error(`${from}: there is no repository "${name}"`);
+    return found;
+  };
+  const agent = get(page.data.agent.repo, 'content/pages/map.md');
+  for (const { name, uses, options, project } of listed) {
+    const links = [...uses, ...options];
+    for (const l of links) get(l, `content/projects/${project.id}.md, ${name}`);
+    if (new Set([name, ...links]).size !== links.length + 1)
+      throw new Error(`content/projects/${project.id}.md, ${name}: it names itself, or a repository twice`);
+  }
+  // The ones to show, without their links to the others.
+  const shown = listed.filter((r) => r.onMap);
+  const visible = (names: string[]) => names.filter((n) => byName.get(n)?.onMap);
+  for (const r of shown) byName.set(r.name, { ...r, uses: visible(r.uses), options: visible(r.options) });
+
+  // A link is a shortcut when a longer way leads there too. What is needed must stay needed all along that way.
+  const next = (name: string, needed: boolean) => {
+    const { uses, options } = get(name, 'map');
+    return needed ? uses : [...uses, ...options];
+  };
+  const leads = (from: string, to: string, needed: boolean): boolean =>
+    next(from, needed).some((n) => n === to || leads(n, to, needed));
+  const arrows = (name: string) =>
+    [true, false].flatMap((needed) => {
+      const { uses, options } = get(name, 'map');
+      return (needed ? uses : options)
+        .filter((to) => !next(name, needed).some((n) => n !== to && leads(n, to, needed)))
+        .map((to) => ({ from: name, to, needed }));
+    });
+
+  const linked = shown.map((r) => get(r.name, 'map'));
+  const repos = linked.map((r) => ({
+    ...r, usedBy: linked.filter((o) => [...o.uses, ...o.options].includes(r.name)).map((o) => o.name),
+  }));
+  // The apps are a line of their own above the agent, without a graph.
+  const parts = groups.filter((g) => g.id !== 'apps').map((g) => ({
+    id: g.id, title: g.title,
+    projects: g.projects.map((project) => {
+      const own = repos.filter((r) => r.project.id === project.id && r.name !== agent.name);
+      const nodes = own.map((r) => ({ name: r.name, row: r.row, minor: r.minor, elsewhere: undefined as string | undefined }));
+      const drawn = own.flatMap((r) => arrows(r.name));
+      // A repository of another project is shown again, beside the one that uses it.
+      for (const a of drawn) {
+        if (nodes.some((n) => n.name === a.to)) continue;
+        const user = nodes.find((n) => n.name === a.from)!;
+        nodes.push({ name: a.to, row: user.row, minor: true, elsewhere: get(a.to, 'map').project.data.title });
+      }
+      const at = (name: string) => nodes.find((n) => n.name === name)!;
+      for (const { from, to } of drawn) {
+        const [a, b] = [at(from), at(to)];
+        const straight = a.minor === b.minor && b.row === a.row + 1;
+        if (!straight && (a.minor || !b.minor))
+          throw new Error(`content/projects/${project.id}.md: put ${to} just below ${from}, or make it minor`);
+      }
+      if (new Set(nodes.map((n) => `${n.row},${n.minor}`)).size !== nodes.length)
+        throw new Error(`content/projects/${project.id}.md: two repositories have the same place on the map`);
+      return { project, repos: own, nodes, arrows: drawn.map((a) => ({ ...a, start: at(a.from), end: at(a.to) })) };
+    }).filter((p) => p.repos.length),
+  }));
+  return {
+    page: page.data, repos,
+    agent: repos.find((r) => r.name === agent.name)!,
+    apps: repos.filter((r) => r.project.data.group === 'apps'),
+    appsTitle: groups.find((g) => g.id === 'apps')?.title,
+    parts: parts.map((p) => ({
+      ...p, needed: p.projects.some((x) => x.repos.some((r) => agent.uses.includes(r.name))),
+    })),
+  };
+}
+
 /** The demos, in their order, each with how to run it when it can be: none when hidden. */
 export async function getDemos() {
   const all = await getCollection('demos');

@@ -9,7 +9,7 @@ imageAlt: A microphone, a sound wave, then lines of text
 related: [wica, voices, vision]
 repos:
   - name: asr-engine
-    text: The engine, its provider modules and an optional MCP server.
+    text: The speech recognition engine, its provider modules and an optional MCP server.
 ---
 
 This is how a WICA agent hears. It doesn't depend on WICA, so you can use it in your own project.

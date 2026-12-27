@@ -1,0 +1,44 @@
+---
+import type { getMap } from '../content';
+type Props = { repo: Awaited<ReturnType<typeof getMap>>['repos'][number] };
+const { repo: r } = Astro.props;
+const lists = [
+  { kind: 'uses', title: 'Needs', names: r.uses },
+  { kind: 'options', title: 'Can work with', names: r.options },
+  { kind: 'by', title: 'Used by', names: r.usedBy },
+].filter((l) => l.names.length);
+---
+<!-- Shown by the map when its repository is chosen. -->
+<section class="about" data-about={r.name}>
+  <h3>{r.name}</h3>
+  <p>{r.text}</p>
+  {lists.map((l) => (
+    <div class={l.kind}>
+      <h4>{l.title}</h4>
+      <ul>{l.names.map((n) => <li><label for={`pick-${n}`}>{n}</label></li>)}</ul>
+    </div>
+  ))}
+  {!r.uses.length && <p class="alone">Works on its own, without the other repositories.</p>}
+  <p class="go">
+    <a href={`https://github.com/funwithagents/${r.name}`}>GitHub</a>
+    <a href={`/projects/${r.project.id}/`}>{r.project.data.title}</a>
+  </p>
+</section>
+<style>
+  .about { display: none; background: var(--navy); color: #fff; border-left: 5px solid var(--red); border-radius: 12px; padding: 24px; text-align: left; }
+  h3 { font: 600 18px/1.4 var(--mono); letter-spacing: 0; overflow-wrap: anywhere; }
+  p { color: var(--on-navy); font-size: 16px; margin-top: 8px; }
+  h4 { margin: 20px 0 8px; font: 600 14px/1.4 var(--sans); }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  li label { display: block; border: 2px solid var(--red); border-radius: 6px; padding: 3px 9px; font: 14px/1.5 var(--mono); cursor: pointer; }
+  li label:hover { background: var(--navy-2); }
+  .options li label { border-style: dashed; }
+  .by li label { border-color: var(--gold); }
+  .alone { margin-top: 20px; }
+  .go { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; }
+  a { color: #fff; font-weight: 600; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+  a:hover { color: var(--gold); }
+  a:focus-visible { outline-color: var(--gold); }
+  @media (min-width: 1151px) { .about { position: absolute; top: 0; right: 0; width: 320px; } }
+  @media (max-width: 1150px) { .about { margin-top: 14px; } }
+</style>

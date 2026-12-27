@@ -9,9 +9,11 @@ imageAlt: A Reachy Mini on a table, looking at a person leaning towards it
 related: [wica, pictionagent, nao-pepper]
 repos:
   - name: reachy-mini-bridge
-    text: The API, on the robot, in the MuJoCo simulator or on an offline fake.
+    text: The Python API, on the robot, in the MuJoCo simulator or on an offline fake.
+    uses: [tts-engine]
   - name: reachy-mini-lite-to-wireless-pi-setup
     text: "Fork: run a Reachy Mini Lite without a cable, from a Raspberry Pi."
+    onMap: false
 ---
 
 reachy-mini-bridge sits between the robot and whatever drives it: a script, a service or an agent. You ask for what you want ("play happy", "follow my face", "say this") instead of computing joint positions.

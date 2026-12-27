@@ -10,7 +10,7 @@ The website of funwithagents. Read [specs/_index.md](specs/_index.md) before a d
 | `content/projects/*.md` | One page per project, with its group, image, related projects and repositories |
 | `content/demos/<slug>/` | One demo per folder: `index.md` shows it, `run.md` says how to run it, if a reader can |
 | `content/pages/sections.md` | Whether the demos and the articles are published |
-| `content/pages/` | The texts of the home, demos, about and projects pages, and the project groups |
+| `content/pages/` | The texts of the home, demos, about, projects and map pages, and the project groups |
 | `analysis/` | Drafts and earlier designs. Git ignores it, so it may be missing |
 | `site/src/content.config.ts` | Where the content is, and the shape of every header |
 | `site/src/content.ts` | How pages read the content: sorting, drafts, groups, dates |

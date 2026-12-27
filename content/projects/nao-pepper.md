@@ -11,20 +11,36 @@ related: [wica, pictionagent, reachy-mini]
 repos:
   - name: naoqi-sim
     text: A simulated NAO or Pepper, running NAOqi 2.1, 2.5 or 2.8 in Docker.
+    row: 2
+    uses: [libqi-python]
+    options: [naoqi-viewer]
   - name: naoqi-bridge
-    text: A Python API in human terms, with MCP and WebSocket servers.
+    text: A Python API for NAO and Pepper, in human terms, with MCP and WebSocket servers.
+    uses: [libqi-python]
+    options: [naoqi-sim, naoqi-viewer]
   - name: naoqi-viewer
     text: A live 3D view of any NAOqi robot.
+    row: 3
+    uses: [libqi-python, naoqi-meshes]
   - name: naoqi-apps
     text: Practical apps installed on the robot.
+    onMap: false
+    uses: [libqi-python]
   - name: nao-unity
     text: A 3D NAO for Unity, driven in real time.
+    onMap: false
   - name: naoqi-meshes
     text: NAO meshes converted for the viewer, behind their license.
+    onMap: false
   - name: libqi
     text: "Maintained fork: the NAOqi core framework."
+    row: 3
+    minor: true
   - name: libqi-python
-    text: "Maintained fork: its Python bindings, with prebuilt wheels."
+    text: "Maintained fork: the Python bindings of libqi, with prebuilt wheels."
+    row: 2
+    minor: true
+    uses: [libqi]
 ---
 
 Many NAO and Pepper robots now sit on a shelf. This toolkit makes them programmable with current Python, and usable by an AI agent.

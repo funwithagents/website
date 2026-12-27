@@ -1,0 +1,108 @@
+---
+import Base from '../layouts/Base.astro';
+import Repo from '../components/Repo.astro';
+import RepoAbout from '../components/RepoAbout.astro';
+import RepoGraph from '../components/RepoGraph.astro';
+import { getMap } from '../content';
+const { page, repos, agent, apps, appsTitle, parts } = await getMap();
+
+// Which blocks and arrows light up for the chosen repository: one set of rules per repository.
+const css = repos.map((r) => {
+  const at = `.map:has(#pick-${r.name}:checked)`;
+  const blocks = (names: string[], style: string) =>
+    names.length ? `${names.map((n) => `${at} [data-repo="${n}"]`).join(',')}{color:var(--text);${style}}` : '';
+  return `${at} [data-about="${r.name}"]{display:block}`
+    + blocks(r.uses, 'border-color:var(--red)')
+    + blocks(r.options, 'border-color:var(--red);border-style:dashed')
+    + blocks(r.usedBy, 'border-color:var(--gold);background:#fdf0cf')
+    + `${at} :is([data-from="${r.name}"],[data-to="${r.name}"]):not(.arrow:not(.lit)){--arrow:var(--red);--wide:2.5px;visibility:visible}`;
+}).join('\n');
+
+---
+<Base title={page.seoTitle} description={page.seo}>
+  <div class="wrap">
+    <div class="pagehead"><h1>{page.title}</h1><p class="lead">{page.intro}</p></div>
+    <!-- Radio buttons and CSS: choosing works from the keyboard and without JavaScript. -->
+    <fieldset class="map">
+      <legend class="sr">Choose a repository</legend>
+
+      <div class="box line">
+        <h2>{appsTitle}</h2>
+        {apps.map((r) => <Repo name={r.name} />)}
+        {apps.map((r) => <RepoAbout repo={r} />)}
+      </div>
+      <div class="down" data-to={agent.name}><i></i></div>
+      <div class="box line">
+        <h2>{page.agent.title}</h2>
+        <Repo name={agent.name} checked />
+        <RepoAbout repo={agent} />
+      </div>
+
+      <!-- One line leaves the agent and enters each part, so no part seems to follow from the one above it. -->
+      {parts.map((g, i) => {
+        const single = g.projects.length === 1 && g.projects[0].nodes.length === 1;
+        return (
+          <div class:list={['part', { single, optional: !g.needed, last: i === parts.length - 1 }]} data-from={agent.name}>
+            <i class="rail"></i>
+            <div class:list={['box', { line: single }]}>
+              <h2>{g.title}</h2>
+              {single
+                ? <Fragment><Repo name={g.projects[0].repos[0].name} /><RepoAbout repo={g.projects[0].repos[0]} /></Fragment>
+                : <div class="projects">
+                    {g.projects.map((p) => <RepoGraph {...p} />)}
+                  </div>}
+            </div>
+          </div>
+        );
+      })}
+      <p class="key"><span><i></i>needs</span><span><i class="optional"></i>can work with</span></p>
+    </fieldset>
+  </div>
+</Base>
+<style is:inline set:html={css}></style>
+<script>
+  // On a phone the panel moves with the choice: keep the chosen block on screen.
+  document.querySelector('.map')?.addEventListener('change', (e) =>
+    (e.target as HTMLElement).parentElement?.scrollIntoView({ block: 'nearest' }));
+</script>
+<style>
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .map { --arrow: #7387a8; --wide: 1.5px; --rail: 30px; position: relative; border: 0; margin: 0; padding: 0 342px 0 0; min-height: 560px; }
+  .box { background: #fff8; border: 1px solid #fff; border-radius: 12px; padding: 14px; }
+  h2 { font-size: 18px; }
+  .line { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 0 14px; align-items: center; }
+  .line > :global(.repo) { height: 48px; }
+  .line > :global(.about) { grid-column: 1 / -1; }
+  .projects { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; margin-top: 12px; }
+
+  /* The arrow between two lines. */
+  .down { position: relative; height: 28px; }
+  .down i { position: absolute; left: 14px; top: 0; bottom: 6px; border-left: var(--wide) solid var(--arrow); translate: -50%; }
+  .down::after { content: ''; position: absolute; left: 14px; bottom: 0; translate: -50%; border: 5px solid transparent; border-top: 8px solid var(--arrow); border-bottom: 0; }
+
+  /* A part, and its piece of the line that comes from the agent. It enters beside the title.
+     Only the rail is positioned: the panel must stay placed on the whole map. */
+  .part { --style: solid; --at: 14px; --enter: 39px; display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); }
+  .part.single { --enter: 49px; }
+  .part > .box { margin-top: 14px; }
+  .rail { position: relative; }
+  .rail::before { content: ''; position: absolute; left: var(--at); top: 0; bottom: 0; border-left: var(--wide) var(--style) var(--arrow); translate: -50%; }
+  .last .rail::before { bottom: auto; height: var(--enter); }
+  .rail::after { content: ''; position: absolute; left: var(--at); right: 0; height: 10px; top: var(--enter); translate: 0 -50%; background: linear-gradient(var(--arrow), var(--arrow)) 0 50% / calc(100% - 7px) var(--wide) no-repeat, conic-gradient(from 238deg at 100% 50%, var(--arrow) 64deg, #0000 0) 100% 50% / 8px 10px no-repeat; }
+  .part.optional { --style: dashed; }
+
+  .key { display: flex; gap: 24px; margin-top: 18px; color: var(--muted); font-size: 14px; }
+  .key span { display: flex; align-items: center; gap: 8px; }
+  .key i { width: 30px; border-top: 2px solid var(--arrow); }
+  .key .optional { border-top-style: dashed; }
+
+  @media (max-width: 1150px) { .map { padding-right: 0; min-height: 0; } }
+  @media (max-width: 700px) {
+    .map { --rail: 22px; }
+    .line { grid-template-columns: minmax(0, 1fr); }
+    .projects { grid-auto-flow: row; }
+    .line { row-gap: 10px; }
+    .down i, .down::after { left: 6px; }
+    .part, .part.single { --at: 6px; --enter: 39px; }
+  }
+</style>

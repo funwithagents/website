@@ -34,6 +34,7 @@ Publishing an article is adding a folder and pushing. It never touches the site'
 | Articles live here, and can also be listed from another site | The text and its address stay ours. `external` lists what is published elsewhere; `links` sends reactions to a platform, so the site needs no like or comment service |
 | Projects in groups, set in `content/pages/projects.md` | The projects page, the breadcrumb and the list beside every project read the same groups |
 | Every project has an image and names its related projects | It shows as a card that opens its page, and a visitor can go from one project to the next |
+| The map of the repositories is a page of its own, `/map/` | Projects says what each part is for; the map says how they fit together. It has the same groups and projects as the Projects page, under the application that brings them together. Arrows leave out the shortcuts (a link that a longer way already gives), and choosing a repository shows all its links. They are in the projects' headers, and an unknown name fails the build |
 | Astro, fully static | Pages load with almost no JavaScript, and any static host can serve them |
 | GitHub Pages, published by Actions, on `funwithagents.com` | Free, and no infrastructure to run. The domain is set in the repository's Pages settings |
 | Visits counted with GoatCounter | Free and open source: one small script, and no cookies. The only other outside content is a video's YouTube player, in its no-cookie mode |

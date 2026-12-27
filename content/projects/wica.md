@@ -10,7 +10,9 @@ repos:
   - name: wica-framework
     text: "The agent framework: World, Inputs, Commands, Agent."
   - name: wica-interaction
-    text: "The application built on it: capabilities and a body, chosen in one config file."
+    text: "The application built on wica-framework: capabilities and a body, chosen in one config file."
+    uses: [wica-framework]
+    options: [asr-engine, tts-engine, vision-modules, reachy-mini-bridge, naoqi-bridge]
 video: nxuDLT6y4A8
 videoTitle: WICA Interaction in a Reachy Mini
 diagram: true
@@ -48,7 +50,7 @@ The name stands for its four parts.
 - **Commands:** what the agent does. They run in the background, several at once, and can be cancelled.
 - **Agent:** the loop that reads the World and decides, with the language model you choose.
 
-WICA Interaction is the application built on it. It adds what a real conversation needs: capabilities, and a body for the agent to live in.
+WICA Interaction is the application built on it. It adds what a real conversation needs: capabilities, and a body for the agent to live in. The [map](/map/) shows the repositories behind each part.
 
 ## Capabilities
 

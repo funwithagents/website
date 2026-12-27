@@ -91,7 +91,7 @@ To move a demo to a newer version, do the same with a new tag. Until `tested` is
 
 ## Add a project
 
-Create `content/projects/<its-address>.md`, copying another one's header. It needs a `group`, an `image` (16:9, in `content/projects/images/`) with its `imageAlt`, and at least one repository. `seoTitle` is its title in search results, such as "Streaming text-to-speech for Python". `related` lists the projects shown at the bottom of its page. The home page's texts, principles and featured projects are in `content/pages/home.md`.
+Create `content/projects/<its-address>.md`, copying another one's header. It needs a `group`, an `image` (16:9, in `content/projects/images/`) with its `imageAlt`, and at least one repository. The [map](https://funwithagents.com/map/) shows them all. `row` is a repository's place in its project's box there, from the top, and `minor: true` makes it a small one on the right, for what the others rest on. `uses` names the other repositories here that it always needs, and `options` those it can work with. `onMap: false` keeps a repository on its project's page only. Copy them from what the repository declares (its `pyproject.toml`), and update them when that changes. `seoTitle` is its title in search results, such as "Streaming text-to-speech for Python". `related` lists the projects shown at the bottom of its page. The home page's texts, principles and featured projects are in `content/pages/home.md`.
 
 ## Run it locally
 

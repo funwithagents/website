@@ -9,7 +9,7 @@ const { page, groups } = await getProjectGroups();
   <div class="wrap shelf">
     <ProjectNav />
     <div>
-    <div class="pagehead"><h1>{page.title}</h1><p class="lead">{page.intro}</p></div>
+    <div class="pagehead"><h1>{page.title}</h1><p class="lead">{page.intro}</p><p><a href="/map/">{page.map}</a></p></div>
     {groups.map((g) => (
       <section id={g.id}>
         <h2>{g.title}</h2>
